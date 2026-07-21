@@ -320,6 +320,52 @@ footer{background:var(--dark);color:#fff}
 /* ============ Toast ============ */
 #toast{position:fixed;left:50%;bottom:32px;transform:translateX(-50%) translateY(20px);background:var(--dark);color:#fff;font-size:13.5px;padding:11px 20px;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:all .25s;z-index:200;max-width:80vw}
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ============ 移动端适配 ============ */
+@media(max-width:900px){
+  /* 应用改为纵向堆叠：参数 → 地图 → 结果 */
+  .appwrap{overflow-x:visible}
+  .app{min-width:0;height:auto}
+  .appmain{grid-template-columns:1fr}
+  .spanel.lf{border-right:none;border-bottom:1px solid var(--line)}
+  .spanel.rt{border-left:none;border-top:1px solid var(--line)}
+  .stage{height:440px}
+  .appbar .appproj,.appbar .avatar,.appdiv{display:none}
+  .layers{width:138px;padding:10px 12px;left:12px;top:12px}
+  .zoomctl{right:12px;bottom:64px}
+  .zoomctl button,.toolstrip button{width:36px;height:36px}
+  .toolstrip{left:12px;bottom:64px}
+  .legendbox{left:12px;bottom:64px;padding:10px 12px}
+  .scrub{padding:8px 12px;gap:8px;bottom:12px}
+  .scrub .sinfo{display:none}
+  .statuspill{bottom:12px;font-size:11px;padding:8px 12px;max-width:92%;white-space:normal;text-align:center}
+  .emptyhint .eh{font-size:12px;padding:10px 14px;margin:0 16px;text-align:center}
+  .app.fs{overflow-y:auto}
+}
+@media(max-width:700px){
+  .nextrow{flex-direction:column;align-items:flex-start;gap:18px;padding:44px 0 28px}
+  .nextrow h2{font-size:26px}
+  .footrow{flex-direction:column;gap:10px;align-items:flex-start;padding:20px 0 36px}
+  .footrow .fc{gap:14px;flex-wrap:wrap}
+}
+@media(max-width:600px){
+  nav.top .inner{padding:12px 0}
+  .brand{font-size:15px}
+  .navr{gap:14px}
+  .navr a{font-size:13px}
+  .langpill button{padding:4px 10px;font-size:12px}
+  .hero{padding:44px 0 40px;gap:30px}
+  .hero .sub{font-size:19px}
+  .hero-img{min-height:0}
+  .sechead{font-size:23px}
+  .secpad{padding:50px 0}
+  .secpara{font-size:14.5px}
+  .htcard{padding:14px}
+  .htcard .im{min-height:180px}
+  .htcard img{max-height:280px}
+  .casechip{min-width:calc(50% - 6px);padding:10px 14px}
+  .cta-row{flex-wrap:wrap}
+}
 </style>
 </head>
 <body class="demopage">
@@ -519,7 +565,7 @@ footer{background:var(--dark);color:#fff}
       <div class="allw" id="allWorks" data-i18n="ft_all">查看全部作品</div>
     </div>
     <div class="footrow">
-      <span>© 2026 Shichen Zhou · <span data-i18n="ft_pp">产品作品集</span></span>
+      <span>© 2026 Shichen Zhou</span>
       <div class="fc"><span>sczhou240902@163.com</span><span>137 2288 0663</span></div>
     </div>
   </div>
